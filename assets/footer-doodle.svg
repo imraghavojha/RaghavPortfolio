@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 380" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+  <filter id="w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
+  <g filter="url(#w)">
+    <!-- handheld console -->
+    <g transform="rotate(-9 160 200)">
+      <path d="M78 62h164q16 0 16 16v206q0 46-46 46H78q-16 0-16-16V78q0-16 16-16z"/>
+      <rect x="84" y="86" width="152" height="118" rx="12"/>
+      <rect x="100" y="101" width="120" height="88" rx="5"/>
+      <!-- little critter on the screen -->
+      <path d="M134 150q0-26 26-26t26 26q0 24-26 24t-26-24z"/>
+      <path d="M141 131l-6-17 17 9M179 131l6-17-17 9"/>
+      <path d="M151 147v1M169 147v1" stroke-width="9"/>
+      <path d="M153 159q7 6 14 0"/>
+      <!-- d-pad -->
+      <path d="M104 252h13v-13h14v13h13v14h-13v13h-14v-13h-13z"/>
+      <!-- buttons -->
+      <circle cx="198" cy="270" r="13"/>
+      <circle cx="229" cy="246" r="13"/>
+      <!-- start / select -->
+      <path d="M140 304l14-7M166 304l14-7"/>
+      <!-- speaker -->
+      <path d="M214 306l14-12M226 312l14-12"/>
+    </g>
+    <!-- capsule ball -->
+    <g transform="rotate(14 392 268)">
+      <circle cx="392" cy="268" r="62"/>
+      <path d="M330 268h40M414 268h40"/>
+      <circle cx="392" cy="268" r="22"/>
+      <circle cx="392" cy="268" r="8"/>
+      <path d="M352 236q10-20 30-26"/>
+    </g>
+    <path d="M338 350q56 12 112-2"/>
+    <!-- sparkles, bolt, motion -->
+    <path d="M330 58q4 24 26 28-22 4-26 28-4-24-26-28 22-4 26-28z"/>
+    <path d="M452 150q3 14 16 17-13 3-16 17-3-14-16-17 13-3 16-17z"/>
+    <path d="M420 34l-22 38h20l-12 34 34-46h-20l12-26z"/>
+    <path d="M36 118l-14-8M30 150H12M40 182l-14 8"/>
+    <path d="M478 214l14-10M488 244h16"/>
+    <path d="M292 180v1M306 214v1M286 232v1" stroke-width="9"/>
+  </g>
+</svg>
