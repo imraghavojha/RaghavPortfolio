@@ -116,6 +116,48 @@
   position: relative;
 }
 
+/* ---- footer photo strip: script-driven, so it can be dragged, and a tapped photo stays lifted ---- */
+.ft-photos {
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.ft-photos.ft-js {
+  overflow-x: clip;
+}
+.ft-js .ft-track {
+  will-change: transform;
+  animation: none;
+}
+.ft-photo img,
+.ft-photo video {
+  -webkit-user-drag: none;
+}
+.ft-photo.is-picked {
+  z-index: 5;
+  transform: translateY(-12px) rotate(calc(var(--r) * 0.3)) scale(1.18);
+  box-shadow: 0 14px 30px #0000002e;
+}
+.ft-photo.is-picked .ft-cap {
+  opacity: 1;
+  transform: translate(-50%);
+}
+/* a touch screen leaves :hover stuck on whatever was tapped last, so only a picked photo lifts there */
+@media (hover: none) {
+  .ft-photo:hover:not(.is-picked) {
+    z-index: auto;
+    transform: rotate(var(--r));
+    box-shadow:
+      0 6px 16px #0000001c,
+      0 1px 3px #00000014;
+  }
+  .ft-photo:hover:not(.is-picked) .ft-cap {
+    opacity: 0;
+    transform: translate(-50%, 4px);
+  }
+}
+
 /* ---- projects page: the footer card on its own, just the buttons and the wordmark ---- */
 .ft-short {
   padding-top: 0;
