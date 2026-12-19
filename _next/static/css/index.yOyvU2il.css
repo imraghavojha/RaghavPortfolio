@@ -95,7 +95,16 @@
 @media (max-width: 820px) {
   .social-links {
     flex-wrap: nowrap;
-    gap: clamp(14px, 6vw, 30px);
+    gap: clamp(10px, 4.4vw, 30px);
+  }
+}
+/* the projects intro column is at its narrowest here: drop the copy icon (the word still copies) so the row fits */
+@media (min-width: 821px) and (max-width: 1040px) {
+  .intro-column .social-links {
+    gap: 12px;
+  }
+  .intro-column .social-links .copy-email {
+    display: none;
   }
 }
 .email-word .email-link {
@@ -357,7 +366,7 @@
 @media (max-width: 1120px) {
   .about-portrait-section.hero {
     --pk: 176px;
-    --cd: 40px;
+    --cd: 124px;
   }
   .hc-a {
     display: none;
@@ -376,7 +385,7 @@
 @media (max-width: 820px) {
   .about-portrait-section.hero {
     --hh: 316px;
-    --pw: min(280px, 100vw - 2 * var(--hs) - 2 * var(--hp));
+    --pw: min(max(280px, 54vw), 372px, 100vw - 2 * var(--hs) - 2 * var(--hp));
     --off: calc((100vw - 2 * var(--hs) - var(--pw)) / 2);
     --cd: 104px;
     margin-top: 80px;
@@ -400,6 +409,13 @@
   }
   .hero .engineer-contact-copy {
     padding-top: 0;
+  }
+  /* stickers follow the photo's size here, not the window's, so a wide phone or a narrow desktop window can't bury it */
+  .hero .tool-badge {
+    --size: calc(var(--pw) * 0.18);
+  }
+  .hero .tool-claude {
+    --size: calc(var(--pw) * 0.205);
   }
   .hc-b,
   .hc-d,
