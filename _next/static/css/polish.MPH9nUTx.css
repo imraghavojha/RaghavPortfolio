@@ -215,23 +215,28 @@
   display: none;
 }
 
-/* the photo fan opens wider when you come near it, toward the empty left side; the right cards draw in so the stamps stay clear */
+/* the photo fan opens evenly on both sides when you come near it; the whole fan slides a little into the
+   empty space on its left and the cards shrink a touch, so the spread never reaches the stamps */
 /* the copy column (stamps, graph) always sits above the fan */
 .builder-copy {
   position: relative;
   z-index: 2;
 }
 @media (hover: hover) and (min-width: 1000px) {
+  .builder-fan { --fan-s: 30%; --fan-x: -40px; --fan-k: 0.8; }
   .builder-fan:hover .fan-card {
-    transform: translate(calc(min(var(--p), 0) * var(--fan-left, 40%) + max(var(--p), 0) * 22%)) translateY(calc(var(--a) * var(--a) * 9px + var(--lift, 0px)))
-      rotate(calc(var(--p) * 10deg)) scale(calc(1 - var(--a) * 0.05));
+    transform: translate(calc(var(--p) * var(--fan-s) + var(--fan-x))) translateY(calc(var(--a) * var(--a) * 9px + var(--lift, 0px)))
+      rotate(calc(var(--p) * 10deg)) scale(calc((1 - var(--a) * 0.05) * var(--fan-k)));
   }
   .fan-card {
     transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.45, 1), opacity 0.35s;
   }
 }
-@media (hover: hover) and (min-width: 1000px) and (max-width: 1279px) {
-  .builder-fan { --fan-left: 30%; }
+@media (hover: hover) and (min-width: 1280px) {
+  .builder-fan { --fan-s: 36%; --fan-x: -24px; --fan-k: 0.88; }
+}
+@media (hover: hover) and (min-width: 1400px) {
+  .builder-fan { --fan-s: 38%; --fan-x: -30px; --fan-k: 0.94; }
 }
 
 /* photos develop as they come into view (polish.js adds the classes) */
@@ -288,9 +293,9 @@
   margin-top: calc(-1 * var(--ph));
 }
 @media (min-width: 821px) {
-  .tool-ghostty { top: 13%; left: 5%; }
+  .tool-ghostty { top: 56%; left: -11%; }
   .tool-python { top: 32%; left: -15%; }
-  .tool-hermes { top: 56%; left: -11%; }
+  .tool-hermes { top: 13%; left: 5%; }
   .tool-codex { top: 12%; right: 9%; }
   .tool-t3 { top: 21%; right: -11%; }
   .tool-docker { top: 42%; }
@@ -304,3 +309,23 @@
     margin-bottom: 0;
   }
 }
+
+/* postgres as a die-cut sticker, like claude, copilot, docker and python */
+.tool-postgres {
+  --pad: 0;
+  --radius: 0;
+  --surface: transparent;
+  --edge: transparent;
+  --size: clamp(66px, 5.8vw, 96px);
+  --glow: #3367918c;
+  border: 0;
+  overflow: visible;
+  box-shadow: none;
+  filter: drop-shadow(0 2px 3px #141c262e) drop-shadow(0 8px 14px var(--glow));
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.4s;
+}
+.tool-postgres:hover {
+  box-shadow: none;
+  filter: drop-shadow(0 3px 4px #141c2633) drop-shadow(0 12px 20px var(--glow));
+}
+.tool-postgres img { border-radius: 0; }
