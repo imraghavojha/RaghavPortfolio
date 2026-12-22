@@ -242,3 +242,39 @@
   .intro-copy .ii, .dev { animation: none; }
   .predev { filter: none; }
 }
+
+/* no photo, just him: the cut-out stands in the card's clouds, so there is no photo box and no colour clash */
+.hero-front {
+  top: calc(var(--ph) - var(--hh));
+  right: calc(-1 * var(--off));
+  border-radius: 0 0 28px 28px;
+}
+.hc-e {
+  right: -110px;
+}
+.hc-d,
+.hc-e {
+  -webkit-mask: none;
+  mask: none;
+}
+.hero .portrait-stage {
+  --ph: calc(var(--pw) * 1.0972);
+  margin-top: calc(-1 * var(--ph));
+}
+@media (min-width: 821px) {
+  .tool-ghostty { top: 13%; left: 5%; }
+  .tool-python { top: 32%; left: -15%; }
+  .tool-hermes { top: 56%; left: -11%; }
+  .tool-codex { top: 12%; right: 9%; }
+  .tool-t3 { top: 21%; right: -11%; }
+  .tool-docker { top: 42%; }
+  .tool-postgres { top: 64%; }
+}
+@media (max-width: 820px) {
+  .about-portrait-section.hero {
+    --hh: calc(var(--pw) * 1.0972 + 105px);
+  }
+  .hero .portrait-stage {
+    margin-bottom: 0;
+  }
+}
