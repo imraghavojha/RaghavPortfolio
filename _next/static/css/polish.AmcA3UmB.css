@@ -155,7 +155,7 @@
   --c: #dfe2f3;
   min-width: 0;
   width: 104px;
-  height: 126px;
+  height: 108px;
   flex-direction: column;
   gap: 7px;
   padding: 12px 10px 8px;
@@ -173,10 +173,10 @@
 .hackathon-chip:nth-child(odd) { rotate: -3deg; }
 .hackathon-chip:nth-child(even) { rotate: 2deg; }
 .hackathon-chip:hover { rotate: 0deg; translate: 0 -6px; }
-.hackathon-chip:nth-child(5n + 2) { --c: #e8dfc8; }
-.hackathon-chip:nth-child(5n + 3) { --c: #cfe0d1; }
-.hackathon-chip:nth-child(5n + 4) { --c: #f0ddb0; }
-.hackathon-chip:nth-child(5n + 5) { --c: #dde4eb; }
+.hackathon-chip:has(img[src*="hackhcc"]) { --c: #e8dfc8; }
+.hackathon-chip:has(img[src*="quackhacks"]) { --c: #cfe0d1; }
+.hackathon-chip:has(img[src*="txst"]) { --c: #f0ddb0; }
+.hackathon-chip:has(img[src*="austin"]) { --c: #dde4eb; }
 .hackathon-logo {
   width: 78px;
   height: 62px;
@@ -190,23 +190,38 @@
 .hackathon-logo img {
   display: block;
 }
+/* HackMIT's own face: the yellow HACK mark on their navy swirl, edge to edge */
+.hackathon-logo:has(img[src*="hackmit"]) {
+  padding: 0;
+}
+.hackathon-logo:has(img[src*="hackmit"]) img {
+  object-fit: cover;
+}
 .hackathon-chip strong { font-size: 10.5px; letter-spacing: -0.03em; }
-.hackathon-chip small { font-size: 8px; margin-top: 1px; color: #be2633; }
+.hackathon-chip small { display: none; }
 
 /* github graph: blank squares until the real data arrives, then it fades in */
 .contribution-day {
   transition: background-color 0.5s;
 }
 
-/* the photo fan opens wider when you come near it */
-@media (hover: hover) {
+/* the photo fan opens wider when you come near it, toward the empty left side; the right cards draw in so the stamps stay clear */
+/* the copy column (stamps, graph) always sits above the fan */
+.builder-copy {
+  position: relative;
+  z-index: 2;
+}
+@media (hover: hover) and (min-width: 1000px) {
   .builder-fan:hover .fan-card {
-    transform: translate(calc(var(--p) * 42%)) translateY(calc(var(--a) * var(--a) * 9px + var(--lift, 0px)))
+    transform: translate(calc(min(var(--p), 0) * var(--fan-left, 40%) + max(var(--p), 0) * 22%)) translateY(calc(var(--a) * var(--a) * 9px + var(--lift, 0px)))
       rotate(calc(var(--p) * 10deg)) scale(calc(1 - var(--a) * 0.05));
   }
   .fan-card {
     transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.45, 1), opacity 0.35s;
   }
+}
+@media (hover: hover) and (min-width: 1000px) and (max-width: 1279px) {
+  .builder-fan { --fan-left: 30%; }
 }
 
 /* photos develop as they come into view (polish.js adds the classes) */
@@ -258,7 +273,8 @@
   mask: none;
 }
 .hero .portrait-stage {
-  --ph: calc(var(--pw) * 1.0972);
+  --ph: calc(var(--pw) * 0.8644);
+  aspect-ratio: 752 / 650;
   margin-top: calc(-1 * var(--ph));
 }
 @media (min-width: 821px) {
@@ -272,7 +288,7 @@
 }
 @media (max-width: 820px) {
   .about-portrait-section.hero {
-    --hh: calc(var(--pw) * 1.0972 + 105px);
+    --hh: calc(var(--pw) * 0.8644 + 105px);
   }
   .hero .portrait-stage {
     margin-bottom: 0;
