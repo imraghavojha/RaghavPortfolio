@@ -204,6 +204,16 @@
 .contribution-day {
   transition: background-color 0.5s;
 }
+/* one colour for any day with a commit: did i ship today, not how much */
+.contribution-day.level-1,
+.contribution-day.level-2,
+.contribution-day.level-3,
+.contribution-day.level-4 {
+  background: #be2633;
+}
+.contribution-legend {
+  display: none;
+}
 
 /* the photo fan opens wider when you come near it, toward the empty left side; the right cards draw in so the stamps stay clear */
 /* the copy column (stamps, graph) always sits above the fan */
