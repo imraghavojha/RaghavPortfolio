@@ -11,7 +11,7 @@
     "name": "rolldown-runtime"
   },
   "app/components/PortfolioClient.tsx": {
-    "file": "_next/static/chunks/PortfolioClient-76FnGDWK.js",
+    "file": "_next/static/chunks/PortfolioClient-1FLyq1v6.js",
     "name": "PortfolioClient",
     "src": "app/components/PortfolioClient.tsx",
     "isDynamicEntry": true,
