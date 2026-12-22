@@ -170,7 +170,7 @@ document.addEventListener("dragstart", (e) => {
   if (e.target.closest?.(".portrait-stage .tool-badge")) e.preventDefault();
 });
 
-/* ---- photos develop as they come into view, silver to colour like a print in a tray ---- */
+/* ---- footer photos develop as they come into view, silver to colour like a print in a tray ---- */
 let devIO = null;
 function setupDevelop() {
   if (still || !("IntersectionObserver" in window)) return;
@@ -186,7 +186,7 @@ function setupDevelop() {
     { threshold: 0.15 },
   );
   let i = 0;
-  for (const m of document.querySelectorAll(".ft-photo img, .ft-photo video, .fan-media img")) {
+  for (const m of document.querySelectorAll(".ft-photo img, .ft-photo video")) {
     if (!once(m)) continue;
     const r = m.getBoundingClientRect();
     // anything already on screen when this runs stays as it is
